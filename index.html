@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f8f9fa;
+      color: #212529;
+      line-height: 1.7;
+      padding: 2rem;
+    }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: white;
+      padding: 2.5rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 1.5rem;
+      color: #1a1a1a;
+      border-bottom: 2px solid #eee;
+      padding-bottom: 0.5rem;
+    }
+    #policy-content {
+      white-space: pre-wrap;       /* line breaks preserve karega */
+      word-wrap: break-word;
+      font-size: 1rem;
+    }
+    .loading {
+      text-align: center;
+      color: #6c757d;
+      font-style: italic;
+      padding: 2rem;
+    }
+    .error {
+      color: #dc3545;
+      background: #ffe3e3;
+      padding: 1rem;
+      border-radius: 6px;
+      border: 1px solid #f5c6cb;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Privacy Policy</h1>
+    <div id="policy-content" class="loading">
+      Loading privacy policy...
+    </div>
+  </div>
+
+  <script>
+    const contentDiv = document.getElementById('policy-content');
+
+    fetch('./privacy-policy.txt')
+      .then(response => {
+        if (!response.ok) {
+          throw new Error(`File not found (status ${response.status})`);
+        }
+        return response.text();
+      })
+      .then(text => {
+        contentDiv.textContent = text;   // innerHTML nahi, safety ke liye
+        contentDiv.classList.remove('loading');
+      })
+      .catch(error => {
+        contentDiv.innerHTML = `<div class="error">⚠️ Policy load nahi ho saki: ${error.message}</div>`;
+        console.error('Error loading policy:', error);
+      });
+  </script>
+</body>
+</html>
